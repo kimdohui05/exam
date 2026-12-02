@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Workflow"
+  short_description: "Run a feature from gap report to verified completion"
+  default_prompt: "Use $create-feature-superpowers to propose three remaining features from docs/gap-report.md, then carry the selected feature through approved design, plan, implementation, verification, and gap-report status update."
