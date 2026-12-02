@@ -19,7 +19,7 @@ By the end, one selected feature has:
 - a development plan with testable tasks;
 - an implemented and verified code change;
 - a validation record under `docs/features/<feature-name>/`;
-- the matching item in `docs/gap-report.md` changed from `[ ]` to `[o]` only when its completion conditions are evidenced;
+- the matching item in `docs/gap-report.md` moved through `[ ]` (not started), `[-]` (planning or implementation in progress), and `[o]` (implemented and verified);
 - a task name in the form `Fxx.<기능이름>`.
 
 ## Required workflow
@@ -34,6 +34,10 @@ Read `AGENTS.md`, `docs/gap-report.md`, and the files referenced by the report. 
 - its main dependency or risk.
 
 Do not silently choose among the three. Ask the user to select one unless they explicitly supplied the feature.
+
+### Gap status transition: planning start
+
+As soon as the user selects a feature and the feature brainstorming begins, update the exact matching item in `docs/gap-report.md` from `[ ]` to `[-]`. If the item has no marker yet, normalize its status line to `상태: 미구현 [ ]` before changing it to `상태: 기획·구현 중 [-]`. Keep the gap ID and completion conditions unchanged. Record the transition in the feature ledger or planning artifact.
 
 ### 2. Product brainstorming
 
@@ -73,9 +77,11 @@ Create `docs/features/<feature-name>/<YYYY-MM-DD>-<feature-name>-validation.md` 
 
 Never mark a feature complete based only on a passing typecheck or a local mock.
 
-### 6. Update the gap report
+### 6. Update the gap report after completion
 
-After verification, locate the exact matching feature entry in `docs/gap-report.md`. Change its checklist marker from `[ ]` to `[o]` and update its status to `구현됨` only if every listed completion condition is met. If a condition is unverified or blocked, leave it incomplete and add the limitation to the validation record; do not claim completion.
+After implementation and verification, locate the exact matching feature entry in `docs/gap-report.md`. Change its marker from `[-]` to `[o]` and update its status to `구현됨` only if every listed completion condition is met. If a condition is unverified or blocked, keep `[-]`, add the limitation to the validation record, and do not claim completion. Do not jump directly from `[ ]` to `[o]`.
+
+If the work is intentionally abandoned before implementation, revert `[-]` to `[ ]` and preserve the design/plan as an unimplemented proposal. If it is blocked after meaningful work has started, keep `[-]` and record the blocker and next action.
 
 Update the report's recommendation/order only when the implemented feature changes the next dependency order. Preserve the report's Korean terminology and existing formatting.
 
